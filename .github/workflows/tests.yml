@@ -1,0 +1,24 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@7cd5f286fe2cc98357930c0e4d294b1e0239d472 # main
+      - run: brew style richie11747/tap/undocmd
+      - run: brew audit --strict --online richie11747/tap/undocmd
+      - run: brew install --build-from-source richie11747/tap/undocmd
+      - run: brew test richie11747/tap/undocmd
