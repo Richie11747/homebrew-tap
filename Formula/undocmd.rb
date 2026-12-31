@@ -1,8 +1,8 @@
 class Undocmd < Formula
   desc "Undo for files changed by a command or an AI agent"
   homepage "https://github.com/Richie11747/undocmd"
-  url "https://github.com/Richie11747/undocmd/archive/refs/tags/v0.1.0-rc.2.tar.gz"
-  sha256 "5f5ce790d4a1fefcfe6ae22426eb8a2f3f112429e2add7023417e56a38259a40"
+  url "https://github.com/Richie11747/undocmd/archive/refs/tags/v0.1.0-rc.3.tar.gz"
+  sha256 "338ee1f60609b57d081d29c8aa53e45fcba8d5923c521cb045fb5a9706575779"
   license "MIT"
 
   depends_on "go" => :build
